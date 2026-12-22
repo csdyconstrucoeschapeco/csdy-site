@@ -221,5 +221,23 @@ document.getElementById('form').addEventListener('submit', function(e){
   window.open('https://wa.me/5554999043392?text=' + encodeURIComponent(msg), '_blank');
 });
 </script>
+<script>
+// Rolagem automática dos carrosséis de modelos (pausa ao tocar/arrastar)
+document.querySelectorAll('.carrossel').forEach(function(c, i){
+  var pausado = false, timer = null;
+  function avancar(){
+    if(pausado) return;
+    var max = c.scrollWidth - c.clientWidth;
+    var prox = c.scrollLeft + c.clientWidth;
+    if(prox > max + 4) prox = 0;
+    c.scrollTo({left: prox, behavior: 'smooth'});
+  }
+  function iniciar(){ clearInterval(timer); timer = setInterval(avancar, 3500 + (i % 5) * 400); }
+  ['touchstart','mousedown','wheel'].forEach(function(ev){
+    c.addEventListener(ev, function(){ pausado = true; clearInterval(timer); setTimeout(function(){ pausado = false; iniciar(); }, 6000); }, {passive: true});
+  });
+  iniciar();
+});
+</script>
 </body>
 </html>
